@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entity Documentation</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2em; }
+        #content { max-width: 800px; margin: auto; }
+    </style>
+</head>
+<body>
+    <h1>Entity Documentation</h1>
+    <div id="content">Loading...</div>
+    <script>
+        fetch('Entity_Documentation.md')
+            .then(response => response.text())
+            .then(text => {
+                document.getElementById('content').innerHTML = marked.parse(text);
+            })
+            .catch(err => {
+                document.getElementById('content').innerText = 'Failed to load documentation.';
+            });
+    </script>
+</body>
+</html>
